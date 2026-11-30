@@ -1,0 +1,17 @@
+{
+  "name": "Frame2web — design to website",
+  "id": "gomc-site-from-figma",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://gomc.dev"
+    ],
+    "reasoning": "Uploads the design of this file (exported by the plugin) to gomc.dev, which generates the site, and streams the build progress back."
+  }
+}

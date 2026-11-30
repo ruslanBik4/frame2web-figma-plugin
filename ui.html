@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<style>
+		:root {
+			--bg: var(--figma-color-bg, #fff);
+			--bg2: var(--figma-color-bg-secondary, #f5f5f5);
+			--hover: var(--figma-color-bg-hover, #f0f0f0);
+			--text: var(--figma-color-text, #1e1e1e);
+			--muted: var(--figma-color-text-secondary, #6b6b6b);
+			--border: var(--figma-color-border, #e6e6e6);
+			--strong: var(--figma-color-border-strong, #b3b3b3);
+			--brand: var(--figma-color-bg-brand, #0d99ff);
+			--onbrand: var(--figma-color-text-onbrand, #fff);
+			--danger: var(--figma-color-text-danger, #dc3412);
+			--ok: var(--figma-color-text-success, #14ae5c);
+		}
+		
+		* {
+			box-sizing: border-box;
+		}
+		
+		html, body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--text);
+			font: 11px/16px Inter, system-ui, -apple-system, sans-serif;
+		}
+		
+		main {
+			padding: 16px;
+		}
+		
+		h1 {
+			margin: 0;
+			font-size: 13px;
+			line-height: 20px;
+			font-weight: 600;
+		}
+		
+		.sub {
+			margin: 2px 0 14px;
+			color: var(--muted);
+		}
+		
+		label.f {
+			display: block;
+			margin-bottom: 12px;
+		}
+		
+		label.f > span {
+			display: block;
+			margin-bottom: 4px;
+			color: var(--muted);
+		}
+		
+		input[type=text], input[type=url], input[type=password], select {
+			width: 100%;
+			height: 32px;
+			padding: 0 8px;
+			border: 1px solid var(--border);
+			border-radius: 5px;
+			background: var(--bg);
+			color: var(--text);
+			font: inherit;
+			outline: none;
+		}
+		
+		input:focus, select:focus {
+			border-color: var(--brand);
+			box-shadow: 0 0 0 1px var(--brand);
+		}
+		
+		input[aria-invalid=true] {
+			border-color: var(--danger);
+			box-shadow: 0 0 0 1px var(--danger);
+		}
+		
+		.hint {
+			margin-top: 4px;
+			color: var(--muted);
+		}
+		
+		.hint b {
+			color: var(--text);
+			font-weight: 500;
+		}
+		
+		.err {
+			margin-top: 4px;
+			color: var(--danger);
+		}
+		
+		.row {
+			display: flex;
+			gap: 6px;
+		}
+		
+		.row > :first-child {
+			flex: 1;
+		}
+		
+		.icon {
+			flex: none;
+			width: 32px;
+			height: 32px;
+			border: 1px solid var(--border);
+			border-radius: 5px;
+			background: var(--bg);
+			color: var(--muted);
+			cursor: pointer;
+			font: inherit;
+		}
+		
+		.icon:hover {
+			background: var(--hover);
+			color: var(--text);
+		}
+		
+		.check {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			margin: -4px 0 12px;
+			color: var(--muted);
+			cursor: pointer;
+		}
+		
+		.two {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 8px;
+		}
+		
+		button.primary {
+			width: 100%;
+			height: 32px;
+			border: 0;
+			border-radius: 5px;
+			background: var(--brand);
+			color: var(--onbrand);
+			font: inherit;
+			font-weight: 500;
+			cursor: pointer;
+		}
+		
+		button.primary:disabled {
+			opacity: .5;
+			cursor: default;
+		}
+		
+		button.link {
+			border: 0;
+			padding: 0;
+			background: none;
+			color: var(--brand);
+			font: inherit;
+			cursor: pointer;
+			text-align: left;
+		}
+		
+		button.link:hover {
+			text-decoration: underline;
+		}
+		
+		#progress {
+			margin-top: 14px;
+			border-top: 1px solid var(--border);
+			padding-top: 12px;
+		}
+		
+		#status {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-weight: 500;
+		}
+		
+		#status.done {
+			color: var(--ok);
+		}
+		
+		#status.fail {
+			color: var(--danger);
+		}
+		
+		.spin {
+			width: 12px;
+			height: 12px;
+			border: 2px solid var(--border);
+			border-top-color: var(--brand);
+			border-radius: 50%;
+			animation: spin .8s linear infinite;
+			flex: none;
+		}
+		
+		@keyframes spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+		
+		#log {
+			list-style: none;
+			margin: 8px 0 0;
+			padding: 8px;
+			max-height: 220px;
+			overflow: auto;
+			background: var(--bg2);
+			border-radius: 5px;
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 10px;
+			line-height: 15px;
+		}
+		
+		#log:empty {
+			display: none;
+		}
+		
+		#log li {
+			word-break: break-all;
+		}
+		
+		#log li.page {
+			font-family: Inter, system-ui, sans-serif;
+			font-size: 11px;
+			line-height: 18px;
+		}
+		
+		.actions {
+			display: flex;
+			gap: 8px;
+			margin-top: 10px;
+		}
+		
+		.actions button {
+			flex: 1;
+		}
+		
+		button.secondary {
+			height: 32px;
+			border: 1px solid var(--strong);
+			border-radius: 5px;
+			background: var(--bg);
+			color: var(--text);
+			font: inherit;
+			cursor: pointer;
+		}
+		
+		button.secondary:hover {
+			background: var(--hover);
+		}
+		
+		[hidden] {
+			display: none !important;
+		}
+		
+		#credits b {
+			color: var(--text);
+		}
+		
+		#credits.low b {
+			color: var(--danger);
+		}
+		
+		.improve {
+			margin-top: 12px;
+			padding: 10px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+		}
+		
+		.improve .hint {
+			margin: 0 0 8px;
+		}
+		
+		.improve .check {
+			margin: 0 0 10px;
+		}
+		
+		.pay {
+			margin-top: 8px;
+		}
+	</style>
+</head>
+<body>
+<main>
+	<h1>Generate a site from this design</h1>
+	<p class="sub">The plugin reads the open file and sends it to gomc.dev, which builds HTML/CSS pages —
+		no file link or Figma token needed.</p>
+	
+	<form id="form" novalidate>
+		<div class="f">
+			<span>This file</span>
+			<div class="hint" id="name-hint">Reading the file…</div>
+		</div>
+		
+		<label class="f">
+			<span>gomc.dev API key</span>
+			<input autocomplete="off" id="apikey" name="api_key" placeholder="gomc_…" spellcheck="false"
+			       type="password">
+			<div class="hint" id="credits"><span id="credits-text">Each generation costs credits of your gomc.dev account.</span>
+				<button class="link" id="account" type="button">Get a key / buy credits</button>
+			</div>
+		</label>
+		
+		<div class="two">
+			<label class="f">
+				<span>Language of the design</span>
+				<input autocomplete="off" id="lang" name="lang" type="text" value="en-GB">
+			</label>
+			<label class="f">
+				<span>Translate into</span>
+				<input autocomplete="off" id="languages" name="languages" placeholder="uk, de, fr" type="text">
+			</label>
+		</div>
+		
+		<label class="f">
+			<span>Theme of the pages</span>
+			<select id="theme" name="id_themes">
+				<option value="1">classic</option>
+				<option value="0">default</option>
+				<option value="2">flat</option>
+				<option value="3">glass</option>
+				<option value="4">gomc</option>
+				<option value="5">high-contrast</option>
+				<option value="6">material</option>
+				<option value="7">midnight-dark</option>
+				<option value="8">minimal-light</option>
+				<option value="9">modern-dark</option>
+				<option value="10">modern-light</option>
+				<option value="11">vintage-paper</option>
+			</select>
+		</label>
+		
+		<button class="primary" id="go" type="submit">Create all HTML</button>
+		<p class="hint">Open source: <button class="link" id="source" type="button">what the plugin sends</button>
+			· <button class="link" id="privacy" type="button">privacy</button></p>
+	</form>
+	
+	<section aria-live="polite" hidden id="progress">
+		<div id="status"><span class="spin"></span><span id="status-text">Starting…</span></div>
+		<ul id="log"></ul>
+		<div class="pay" hidden id="pay">
+			<button class="primary" id="buy" type="button">Buy credits on gomc.dev</button>
+		</div>
+		<div class="actions" hidden id="after">
+			<button class="secondary" id="again" type="button">Generate again</button>
+			<button class="primary" id="open-site" type="button">Open the site</button>
+		</div>
+		<div class="improve" hidden id="improve">
+			<p class="hint"><b>Make it a working site:</b> real links between pages, buttons, forms with checks, tabs,
+				accordions and dialogs; the Figma images kept on the server.</p>
+			<label class="check"><input checked id="adaptive" type="checkbox"> Adaptive layout for phones and
+				tablets</label>
+			<button class="primary" id="improve-go" type="button">Improve the site</button>
+		</div>
+	</section>
+</main>
+
+<script>
+	// Frame2web: code.js exports the open file (the JSON of the Figma REST API
+	// and its images), this form sends it to POST https://gomc.dev/project/figma/json
+	// (multipart: name, lang, languages, id_themes, api_key, document, images).
+	// The server answers 206 {message, url} and builds the site in the
+	// background; url is a server-sent-events stream of the build log
+	// (/httpgo/store/sse?id=N) that ends with a "closed" event.
+	const SERVER = 'https://gomc.dev';          // also in manifest.json networkAccess
+	const SOURCE = 'https://github.com/ruslanBik4/frame2web-figma-plugin';
+	const PRIVACY = SERVER + '/frame2web-privacy.html';
+	const MAX_UPLOAD = 16 << 20;                // maxrequestbodysize of gomc.dev
+	
+	const $ = (id) => document.getElementById(id);
+	const post = (msg) => parent.postMessage({pluginMessage: msg}, '*');
+	let file = {fileName: '', pages: 0};
+	let stream = null;
+	let pages = [];
+	
+	// the name in the link becomes the folder of the site on the server
+	function slug(name) {
+		return (name || '').trim().replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'site';
+	}
+	
+	function showHint() {
+		$('name-hint').innerHTML = `<b>${esc(file.fileName)}</b> (${file.pages} page${file.pages === 1 ? '' : 's'})
+				→ the site will be at <b>${esc(SERVER.replace('https://', ''))}/${esc(slug(file.fileName))}/</b>`;
+	}
+	
+	function decodeSafe(s) {
+		try {
+			return decodeURIComponent(s);
+		} catch (e) {
+			return s;
+		}
+	}
+	
+	function esc(s) {
+		return String(s).replace(/[&<>"']/g, (c) => ({
+			'&': '&amp;',
+			'<': '&lt;',
+			'>': '&gt;',
+			'"': '&quot;',
+			"'": '&#39;'
+		}[c]));
+	}
+	
+	function settings() {
+		return {
+			lang: $('lang').value.trim(),
+			languages: $('languages').value.trim(),
+			theme: $('theme').value,
+			apiKey: $('apikey').value.trim(),
+		};
+	}
+	
+	// the export of code.js: resolved by the message "exported"
+	let exporting = null;
+	
+	window.onmessage = (e) => {
+		const msg = e.data.pluginMessage;
+		if (!msg) return;
+		switch (msg.type) {
+			case 'init': {
+				file = msg;
+				const s = msg.saved || {};
+				if (s.lang) $('lang').value = s.lang;
+				if (s.languages) $('languages').value = s.languages;
+				if (s.theme) $('theme').value = s.theme;
+				if (s.apiKey) $('apikey').value = s.apiKey;
+				showHint();
+				balance();
+				($('apikey').value ? $('go') : $('apikey')).focus();
+				break;
+			}
+			case 'progress':
+				status(msg.text);
+				break;
+			case 'exported':
+				if (exporting) exporting.resolve(msg);
+				break;
+			case 'export-error':
+				if (exporting) exporting.reject(new Error(msg.text));
+				break;
+		}
+	};
+	
+	function exportFile() {
+		return new Promise((resolve, reject) => {
+			exporting = {resolve, reject};
+			post({type: 'export'});
+		}).finally(() => {
+			exporting = null;
+		});
+	}
+	
+	// the JSON gzipped when the browser can (gomc.dev reads both)
+	async function documentBlob(json) {
+		const blob = new Blob([json], {type: 'application/json'});
+		if (typeof CompressionStream === 'undefined') return blob;
+		return new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+	}
+	
+	const mb = (n) => (n / (1 << 20)).toFixed(1) + ' MB';
+	
+	$('apikey').addEventListener('change', () => {
+		post({type: 'save', settings: settings()});
+		balance();
+	});
+	$('source').onclick = () => post({type: 'open', url: SOURCE});
+	$('privacy').onclick = () => post({type: 'open', url: PRIVACY});
+	$('account').onclick = () => post({type: 'open', url: buyURL});
+	$('buy').onclick = () => post({type: 'open', url: buyURL});
+	
+	// the balance of the API key (POST /figma/credits)
+	let buyURL = SERVER + '/figma/account';
+	// generate: the pages as drawn; improve: the same site made a working one (costs more)
+	let mode = 'generate';
+	let site = '';
+	let perImprove = 3;
+	
+	function improveLabel() {
+		const again = mode === 'improve' && $('status').className === 'done';
+		$('improve-go').textContent = `${again ? 'Improve again' : 'Improve the site'} — ${perImprove} credit${perImprove === 1 ? '' : 's'}`;
+	}
+	
+	async function balance() {
+		const key = $('apikey').value.trim();
+		const box = $('credits');
+		const text = $('credits-text');
+		const say = (strong, rest, low) => {
+			text.textContent = '';
+			if (strong) text.append(Object.assign(document.createElement('b'), {textContent: strong}));
+			text.append(rest);
+			box.className = low ? 'hint low' : 'hint';
+		};
+		if (!key) return say('', 'Each generation costs credits of your gomc.dev account.');
+		const body = new FormData();
+		body.append('api_key', key);
+		try {
+			const res = await fetch(SERVER + '/figma/credits', {method: 'POST', body});
+			const data = await res.json();
+			if (data.buy_url) buyURL = data.buy_url;
+			if (!res.ok) return say(data.message || 'The key is not valid', '.', true);
+			if (data.per_improve) perImprove = data.per_improve;
+			improveLabel();
+			say(String(data.balance), ` credits: ${data.per_run} per generation, ${perImprove} to improve${data.email ? ' · ' + data.email : ''}.`,
+					data.balance < data.per_run);
+		} catch (err) {
+			say('', 'Cannot check the balance now.');
+		}
+	}
+	
+	$('form').addEventListener('submit', async (e) => {
+		e.preventDefault();
+		if (!$('apikey').value.trim()) {
+			$('progress').hidden = false;
+			$('pay').hidden = false;
+			$('buy').textContent = 'Get an API key on gomc.dev';
+			$('after').hidden = true;
+			status('An API key of gomc.dev is needed: make one on your account page and paste it above.', 'fail');
+			$('apikey').focus();
+			return;
+		}
+		post({type: 'save', settings: settings()});
+		mode = 'generate';
+		site = '';
+		start();
+		status('Reading the file…');
+		
+		let exported;
+		try {
+			exported = await exportFile();
+		} catch (err) {
+			return fail(`Cannot read the file: ${err.message}`);
+		}
+		for (const w of exported.warnings || []) addLine(esc('⚠ ' + w));
+		
+		const body = new FormData();
+		body.append('name', slug(file.fileName));
+		body.append('lang', $('lang').value.trim() || 'en-GB');
+		body.append('languages', $('languages').value.trim());
+		body.append('id_themes', $('theme').value);
+		body.append('api_key', $('apikey').value.trim());
+		const doc = await documentBlob(exported.json);
+		body.append('document', doc, 'document.json' + (doc.type === 'application/json' ? '' : '.gz'));
+		let size = doc.size;
+		for (const img of exported.images) {
+			size += img.bytes.length;
+			body.append('images', new Blob([img.bytes]), img.ref);
+		}
+		if (size > MAX_UPLOAD) {
+			return fail(`The design with its images is ${mb(size)}: gomc.dev takes up to ${mb(MAX_UPLOAD)}. ` +
+					'Move the pages you do not need into another file, or make the images smaller.');
+		}
+		status(`Sending the design to gomc.dev (${mb(size)}, ${exported.images.length} images)…`);
+		
+		let res, data;
+		try {
+			res = await fetch(SERVER + '/project/figma/json', {method: 'POST', body});
+		} catch (err) {
+			return fail(`Cannot reach ${SERVER.replace('https://', '')}: ${err.message}. Check your internet connection and try again.`);
+		}
+		const text = await res.text();
+		try {
+			data = JSON.parse(text);
+		} catch (err) {
+			data = null;
+		}
+		if (res.status === 401 || res.status === 402) {      // no key / no credits
+			if (data && data.buy_url) buyURL = data.buy_url;
+			$('pay').hidden = false;
+			$('buy').textContent = res.status === 402 ? 'Buy credits on gomc.dev' : 'Get an API key on gomc.dev';
+			return fail(res.status === 402
+					? `Not enough credits: a generation costs ${(data && data.per_run) || 1}.`
+					: 'An API key of gomc.dev is needed: make one on your account page and paste it above.');
+		}
+		if (!res.ok || !data || !data.url) {
+			return fail(`The server refused (${res.status}): ${serverMessage(data, text)}`);
+		}
+		status(data.message || 'Started');
+		follow(SERVER + data.url);
+	});
+	
+	function serverMessage(data, text) {
+		if (data && typeof data === 'object') {
+			const parts = Object.entries(data).map(([k, v]) => (typeof v === 'string' ? `${k}: ${v}` : `${k}: ${JSON.stringify(v)}`));
+			if (parts.length) return parts.join('; ');
+		}
+		return (text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300) || 'no details';
+	}
+	
+	function start() {
+		pages = [];
+		$('form').querySelectorAll('input, select, button').forEach((el) => {
+			el.disabled = true;
+		});
+		$('progress').hidden = false;
+		$('after').hidden = true;
+		$('pay').hidden = true;
+		$('improve').hidden = true;
+		$('log').textContent = '';
+		$('status').className = '';
+		$('status').querySelector('.spin').hidden = false;
+		status(mode === 'improve' ? 'Improving the site on gomc.dev…' : 'Sending the file to gomc.dev…');
+		fit();
+	}
+	
+	function status(text, cls) {
+		$('status-text').textContent = text;
+		if (cls) {
+			$('status').className = cls;
+			$('status').querySelector('.spin').hidden = true;
+		}
+		fit();
+	}
+	
+	function finish() {
+		$('form').querySelectorAll('input, select, button').forEach((el) => {
+			el.disabled = false;
+		});
+		balance();
+		$('after').hidden = false;
+		$('open-site').hidden = !pages.length;
+		if (pages.length) {
+			// the folder of the site: /Createx/Homepage.html -> Createx
+			const first = new URL(pages[0]).pathname.split('/').filter(Boolean)[0] || '';
+			site = decodeSafe(first);
+		}
+		$('improve').hidden = !site;
+		improveLabel();
+		fit();
+	}
+	
+	function fail(text) {
+		if (stream) {
+			stream.close();
+			stream = null;
+		}
+		status(text, 'fail');
+		post({type: 'notify', text, error: true});
+		finish();
+	}
+	
+	// one line of the build log: text, or links to the generated pages
+	function addLine(html) {
+		const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
+		const links = [...doc.querySelectorAll('a[href]')];
+		if (links.length) {
+			links.forEach((a) => {
+				const url = new URL(a.getAttribute('href'), SERVER + '/').href;
+				pages.push(url);
+				const li = document.createElement('li');
+				li.className = 'page';
+				const b = document.createElement('button');
+				b.className = 'link';
+				b.type = 'button';
+				b.textContent = a.textContent.trim() || url;
+				b.onclick = () => post({type: 'open', url});
+				li.appendChild(b);
+				$('log').appendChild(li);
+			});
+			status(`${pages.length} page${pages.length === 1 ? '' : 's'} ready…`);
+		} else {
+			const text = doc.body.textContent.trim();
+			if (!text) return;
+			const li = document.createElement('li');
+			li.textContent = text;
+			$('log').appendChild(li);
+		}
+		$('log').scrollTop = $('log').scrollHeight;
+		fit();
+	}
+	
+	function follow(url) {
+		stream = new EventSource(url);
+		let lost = 0;
+		stream.onmessage = (e) => {
+			lost = 0;
+			addLine(e.data);
+		};
+		stream.addEventListener('ping', () => {
+			lost = 0;
+		});
+		stream.addEventListener('closed', () => {
+			stream.close();
+			stream = null;
+			if (pages.length) {
+				const what = mode === 'improve' ? 'improved' : 'generated';
+				status(`Done: ${pages.length} page${pages.length === 1 ? '' : 's'} ${what}`, 'done');
+				post({type: 'notify', text: `Site ${what}: ${pages.length} pages`});
+			} else {
+				status('Finished without pages — see the log', 'fail');
+			}
+			finish();
+		});
+		stream.onerror = () => {
+			if (!stream) return;
+			if (stream.readyState === EventSource.CLOSED || ++lost > 5) {
+				fail('Lost the connection to the build log.');
+			} else {
+				status('Reconnecting to the build log…');
+			}
+		};
+	}
+	
+	$('improve-go').onclick = async () => {
+		if (!site) return;
+		mode = 'improve';
+		const keep = site;
+		start();
+		const body = new FormData();
+		body.append('site', keep);
+		body.append('adaptive', $('adaptive').checked ? 'true' : 'false');
+		body.append('api_key', $('apikey').value.trim());
+		let res, data, text;
+		try {
+			res = await fetch(SERVER + '/project/figma/improve', {method: 'POST', body});
+			text = await res.text();
+		} catch (err) {
+			site = keep;
+			return fail(`Cannot reach ${SERVER.replace('https://', '')}: ${err.message}. Check your internet connection and try again.`);
+		}
+		try {
+			data = JSON.parse(text);
+		} catch (err) {
+			data = null;
+		}
+		site = keep;
+		if (res.status === 401 || res.status === 402) {
+			if (data && data.buy_url) buyURL = data.buy_url;
+			$('pay').hidden = false;
+			$('buy').textContent = res.status === 402 ? 'Buy credits on gomc.dev' : 'Get an API key on gomc.dev';
+			return fail(res.status === 402
+					? `Not enough credits: improving costs ${perImprove}.`
+					: 'An API key of gomc.dev is needed: make one on your account page and paste it above.');
+		}
+		if (!res.ok || !data || !data.url) {
+			return fail(`The server refused (${res.status}): ${serverMessage(data, text)}`);
+		}
+		status(data.message || 'Started');
+		follow(SERVER + data.url);
+	};
+	
+	$('again').onclick = () => {
+		$('progress').hidden = true;
+		$('go').focus();
+		fit();
+	};
+	// the first page is the start of the site; the server lists them in build order
+	$('open-site').onclick = () => {
+		const home = pages.find((u) => /\/(index|homepage)\.html$/i.test(u)) || pages[0];
+		if (home) post({type: 'open', url: home});
+	};
+	
+	function fit() {
+		requestAnimationFrame(() => post({type: 'resize', height: document.querySelector('main').scrollHeight + 4}));
+	}
+</script>
+</body>
+</html>
