@@ -1,49 +1,64 @@
-# Figma Community listing — Frame2web — design to website
+# Figma Community listing — Frame2web
 
-Paste these into the **Publish → Publish to Community** form (Figma desktop app).
+Paste these into **Publish → Publish to Community** (Figma desktop app).
 
-| Field           | Value                                                    |
-|-----------------|----------------------------------------------------------|
-| Icon            | `icon-128.png` (128×128)                                 |
-| Cover art       | `cover-1920x1080.png` (1920×1080)                        |
-| Name            | Frame2web — design to website                            |
-| Tagline         | Turn your Figma design into a live HTML/CSS website      |
-| Tags            | html, css, website, export, code, publish, landing page  |
-| Support contact | <support email or https://gomc.dev/figma/account>        |
-| Privacy policy  | https://gomc.dev/frame2web-privacy.html                  |
-| Network access  | https://gomc.dev (already in manifest.json, with reason) |
-| Source code     | https://github.com/ruslanBik4/frame2web-figma-plugin      |
+## Images
 
-Also add 2–3 screenshots / a short video of the plugin form, the build log and the
-generated site — the review asks for previews of what the plugin really does.
+| Field          | File                                                   |
+|----------------|--------------------------------------------------------|
+| Icon           | `icon-128.png` (128×128; `icon-1024.png` is the source) |
+| Cover art      | `cover-1920x1080.png`                                   |
+| Carousel, in order | `01-one-click.png`, `02-pages-ready.png`, `03-working-site.png`, `04-open-source.png` (1920×1080) |
+
+The sample site on the images ("Lumen Studio") is invented for them.
+
+## Name
+
+Frame2web — design to website
+
+## Tagline
+
+Turn your Figma design into a live HTML/CSS website in one click — fonts, images and vectors included.
+
+(Shorter, if the field is tight: **Your Figma design, live as a website — in one click.**)
 
 ## Description
 
-Frame2web turns the open Figma design into a website: real HTML and CSS pages,
-with your fonts, images, vectors and texts, built on gomc.dev in a minute.
+**Frame2web turns the design you have open into a real website.** Every top-level frame becomes an HTML/CSS page with your texts, fonts, images and vectors — built on gomc.dev and online in about a minute, at a link you can share.
 
 **How it works**
-1. Run the plugin in the design you want to publish.
-2. Paste your gomc.dev API key, choose the language and a theme. No file link
-   and no Figma access token: the plugin reads the open file itself.
-3. Click **Generate** — the build log appears in the plugin, with links to the
-   finished pages that open in your browser.
-4. **Improve the site** turns the drawn pages into a working site (menus,
-   links, forms).
+1. Open your design and run **Plugins → Frame2web**.
+2. Paste your gomc.dev API key, choose the language of the design and a theme.
+3. Click **Create all HTML** and follow the build live. The finished pages open in your browser.
 
-**What you need — please read before installing**
-- **A gomc.dev account and API key** (free to make: https://gomc.dev/figma/account).
-- **Credits**: every generation costs credits of that account (1 credit per
-  generation, more for "Improve"); credits are bought on gomc.dev by card.
-  A run that makes no pages gives its credits back.
-- Up to 16 MB per run, images included.
+**What you get**
+- Real HTML and CSS pages, not screenshots: one page per frame
+- Your fonts found for you, images kept, vectors as SVG
+- Translations of the pages into other languages
+- Themes for the pages
+- **Improve the site** (optional): real links between pages, buttons, forms with checks, tabs, accordions and dialogs, plus a layout that re-flows for phones and tablets
 
-**Data sent to gomc.dev**, only when you click Generate: the design of the open
-file (its frames as JSON and the images it uses), the file name, the API key,
-the language and theme settings. The plugin is open source — see exactly what
-it sends: https://github.com/ruslanBik4/frame2web-figma-plugin The generated pages are published at
-`https://gomc.dev/<file-name>/` and can be opened by anyone with that link.
+**Private and open source**
+- No Figma access token and no file link: the plugin reads the open design itself
+- Nothing is sent until you click Create all HTML
+- It talks to one server only, gomc.dev (the only domain in the plugin's network access)
+- The code is public, MIT licensed: https://github.com/ruslanBik4/frame2web-figma-plugin
+
+**Good to know**
+- You need a gomc.dev account and API key (free to make): https://gomc.dev/figma/account
+- Each generation costs credits of that account (1 credit; Improve the site costs more). A run that makes no pages gives its credits back.
+- A run sends up to 16 MB, images included.
+- The generated pages are public: anyone with their link can open them.
+
 Privacy policy: https://gomc.dev/frame2web-privacy.html
+
+## Other fields
+
+| Field           | Value                                                    |
+|-----------------|----------------------------------------------------------|
+| Tags            | html, css, website, export, code, landing page, publish  |
+| Support contact | <support email or https://gomc.dev/figma/account>        |
+| Network access  | https://gomc.dev (in manifest.json, with the reason)     |
 
 ## Before submitting — checklist
 
@@ -52,7 +67,5 @@ Privacy policy: https://gomc.dev/frame2web-privacy.html
       `gomc-site-from-figma`, run `./install.sh`, re-import the manifest.
 - [ ] gomc.dev runs the endpoint `POST /project/figma/json` (gozaurus, projects/figma_export.go).
 - [ ] Two-factor authentication on the publishing Figma account.
-- [ ] `https://gomc.dev/frame2web-privacy.html` opens (file: `www/frame2web-privacy.html`).
+- [ ] `https://gomc.dev/frame2web-privacy.html` opens.
 - [ ] Support contact filled in.
-- [ ] Screenshots / video added.
-- [ ] Optional: Figma's plugin security disclosure form (Publish dialog → Security).
